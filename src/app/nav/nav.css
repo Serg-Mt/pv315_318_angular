@@ -1,0 +1,19 @@
+nav {
+  background-color: bisque;
+  ul {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: .5em;
+    justify-content: space-between;
+
+    li {
+      text-wrap: nowrap;
+
+      &.active {
+        background-color: aqua;
+      }
+    }
+  }
+}
