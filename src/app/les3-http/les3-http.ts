@@ -1,20 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { User, JsphUsers } from '../jsph-users';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 
 @Component({
   // selector: 'app-les3-http',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './les3-http.html',
   styleUrl: './les3-http.css'
 })
 export class Les3Http implements OnInit {
-  users: User[] = [];
-  constructor(private serv: JsphUsers) { }
+  users!: Observable<User[]>
+  private serv = inject(JsphUsers)
 
   ngOnInit() {
-    this.serv.getAllUsers()
-      .subscribe(data => this.users = data);
+    this.users = this.serv.getAllUsers();
   }
 
 
