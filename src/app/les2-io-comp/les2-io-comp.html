@@ -1,0 +1,57 @@
+parentValue = <input [(ngModel)]="parentValue" />
+<h3>Односторонняя</h3>
+<section>
+  <les2-inp />
+  <les2-inp inp="value 111" />
+  <les2-inp [inp]="parentValue" />
+</section>
+
+<h4>новое в v20 (Signal)</h4>
+<section>
+  <les2-inp-neo />
+  <les2-inp-neo inp="value 222s" />
+  <les2-inp-neo [inp]="parentValue" />
+</section>
+
+<h3>Привязка к сеттеру</h3>
+<section>
+  <les2-setter />
+  <les2-setter [inp]="parentValue" />
+</section>
+
+<h3>Привязка метода</h3>
+<section>
+  <fieldset>
+    <les2-out (out)="addItemToStart($event)" />
+    <ol>
+      @for (item of arr;track item){
+      <li>{{item}}</li>
+      }
+    </ol>
+    <les2-out (out)="addItemToEnd($event)" />
+  </fieldset>
+  <fieldset>
+    <legend>Привязка метода Signal</legend>
+    <les2-out-neo (out)="addItemToStart($event)" />
+    <ol>
+      @for (item of arr;track item){
+      <li>{{item}}</li>
+      }
+    </ol>
+    <les2-out-neo (out)="addItemToEnd($event)" />
+  </fieldset>
+</section>
+
+<h3>Двухстороннее связывание</h3>
+parentValue = <input [(ngModel)]="parentValue" /><br />
+1:<les2-tw [tw]="parentValue" /><br />
+2:<les2-tw (twChange)="setParentValue($event)" /><br />
+3:<les2-tw [(tw)]="parentValue" /><br />
+
+<h3>Двухстороннее связывание Signal</h3>
+count = {{count}}
+<section>
+  <tw-neo [(tw)]="count"></tw-neo>
+  <tw-neo [(tw)]="count"></tw-neo>
+  <tw-neo></tw-neo>
+</section>
