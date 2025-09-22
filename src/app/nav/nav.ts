@@ -10,7 +10,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 export class Nav {
   links = [
     { href: '/', title: 'Home' },
-    { href: '/les1', title: 'les 1 - templates' },
-    { href: '/les2', title: 'les2 - components io' },
+    { href: '/les1', title: 'templates' },
+    { href: '/les2', title: 'components i/o' },
+    { href: '/les3', title: 'http' },
   ];
 }
