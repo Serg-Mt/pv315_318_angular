@@ -1,6 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { User, JsphUsers } from '../jsph-users';
-import { Observable } from 'rxjs';
+import { JsphUsers } from '../jsph-users';
 import { AsyncPipe } from '@angular/common';
 
 
@@ -11,12 +10,11 @@ import { AsyncPipe } from '@angular/common';
   styleUrl: './les3-http.css'
 })
 export class Les3Http implements OnInit {
-  users!: Observable<User[]>
+  users!: ReturnType<JsphUsers['getAllUsers']>;
   private serv = inject(JsphUsers)
 
   ngOnInit() {
     this.users = this.serv.getAllUsers();
   }
-
 
 }
