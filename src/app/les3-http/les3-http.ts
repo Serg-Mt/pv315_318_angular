@@ -1,11 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from "@angular/common/http";
-
-export interface User {
-  id: number;
-  name: string;
-  email: string;
-}
+import { User, JsphUsers } from '../jsph-users';
 
 
 @Component({
@@ -16,12 +10,10 @@ export interface User {
 })
 export class Les3Http implements OnInit {
   users: User[] = [];
-  constructor(private http: HttpClient) {
-    // this.http = http;
-  }
+  constructor(private serv: JsphUsers) { }
+
   ngOnInit() {
-    this.http
-      .get<User[]>('https://jsonplaceholder.typicode.com/users/')
+    this.serv.getAllUsers()
       .subscribe(data => this.users = data);
   }
 
